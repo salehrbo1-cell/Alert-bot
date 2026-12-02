@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "started_at": "2026-11-18T12:00:13.280889+00:00",
-  "last_processed_candle_t": 1796220840000,
+  "last_processed_candle_t": 1796229060000,
   "trades": [
     {
       "direction": "buy",
@@ -54907,7 +54907,7 @@
       "trade_id": "buy-1796216880000-1796217360000-1796217420000",
       "entry_t": 1796217480000,
       "entry_price": 3642.37532,
-      "status": "open",
+      "status": "complete",
       "max_favorable": 35.98853999999983,
       "max_adverse": 1.965009999999893,
       "adverse_close_seen": true,
@@ -54916,7 +54916,7 @@
       "minutes_to_return": 4,
       "adverse_before_return": 1.965,
       "adverse_on_return_candle": 1.187,
-      "last_path_t": 1796220840000,
+      "last_path_t": 1796221020000,
       "horizons": {
         "5": {
           "max_favorable": 5.79511999999977,
@@ -54936,16 +54936,17 @@
         "60": {
           "max_favorable": 35.98853999999983,
           "max_adverse": 1.965009999999893,
-          "close_pnl": 8.26904999999988
+          "close_pnl": 5.116919999999936
         }
       },
       "entry_notified": true,
-      "completion_notified": false,
+      "completion_notified": true,
       "opposite_signal_t": 1796219460000,
       "opposite_signal_price": 3670.75851,
       "opposite_signal_direction": "sell",
       "opposite_signal_trade_id": "sell-1796218980000-1796219220000-1796219400000",
-      "opposite_exit_notified": true
+      "opposite_exit_notified": true,
+      "completed_t": 1796221080000
     },
     {
       "direction": "sell",
@@ -54959,8 +54960,8 @@
       "trade_id": "sell-1796218980000-1796219220000-1796219400000",
       "entry_t": 1796219460000,
       "entry_price": 3670.75851,
-      "status": "open",
-      "max_favorable": 20.34349999999995,
+      "status": "complete",
+      "max_favorable": 26.908830000000307,
       "max_adverse": 0.0,
       "adverse_close_seen": false,
       "adverse_before_return_running": 0.0,
@@ -54968,7 +54969,7 @@
       "minutes_to_return": null,
       "adverse_before_return": null,
       "adverse_on_return_candle": null,
-      "last_path_t": 1796220840000,
+      "last_path_t": 1796223000000,
       "horizons": {
         "5": {
           "max_favorable": 9.4983000000002,
@@ -54981,23 +54982,24 @@
           "close_pnl": 14.527289999999994
         },
         "30": {
-          "max_favorable": 20.34349999999995,
+          "max_favorable": 24.31744000000026,
           "max_adverse": 0.0,
-          "close_pnl": 20.114140000000134
+          "close_pnl": 20.096330000000307
         },
         "60": {
-          "max_favorable": 20.34349999999995,
+          "max_favorable": 26.908830000000307,
           "max_adverse": 0.0,
-          "close_pnl": 20.114140000000134
+          "close_pnl": 10.637970000000223
         }
       },
       "entry_notified": true,
-      "completion_notified": false,
+      "completion_notified": true,
       "opposite_signal_t": 1796220660000,
       "opposite_signal_price": 3655.60773,
       "opposite_signal_direction": "buy",
       "opposite_signal_trade_id": "buy-1796220060000-1796220480000-1796220600000",
-      "opposite_exit_notified": true
+      "opposite_exit_notified": true,
+      "completed_t": 1796223060000
     },
     {
       "direction": "sell",
@@ -55011,8 +55013,8 @@
       "trade_id": "sell-1796218980000-1796219520000-1796219760000",
       "entry_t": 1796219820000,
       "entry_price": 3662.86277,
-      "status": "open",
-      "max_favorable": 12.447760000000017,
+      "status": "complete",
+      "max_favorable": 19.013090000000375,
       "max_adverse": 5.515809999999874,
       "adverse_close_seen": true,
       "adverse_before_return_running": 5.515809999999874,
@@ -55020,7 +55022,7 @@
       "minutes_to_return": 3,
       "adverse_before_return": 5.5158,
       "adverse_on_return_candle": 1.7399,
-      "last_path_t": 1796220840000,
+      "last_path_t": 1796223360000,
       "horizons": {
         "5": {
           "max_favorable": 3.2104400000002897,
@@ -55033,23 +55035,24 @@
           "close_pnl": 10.250570000000153
         },
         "30": {
-          "max_favorable": 12.447760000000017,
+          "max_favorable": 17.750870000000305,
           "max_adverse": 5.515809999999874,
-          "close_pnl": 12.218400000000202
+          "close_pnl": 15.400759999999991
         },
         "60": {
-          "max_favorable": 12.447760000000017,
+          "max_favorable": 19.013090000000375,
           "max_adverse": 5.515809999999874,
-          "close_pnl": 12.218400000000202
+          "close_pnl": 5.685920000000351
         }
       },
       "entry_notified": true,
-      "completion_notified": false,
+      "completion_notified": true,
       "opposite_signal_t": 1796220660000,
       "opposite_signal_price": 3655.60773,
       "opposite_signal_direction": "buy",
       "opposite_signal_trade_id": "buy-1796220060000-1796220480000-1796220600000",
-      "opposite_exit_notified": true
+      "opposite_exit_notified": true,
+      "completed_t": 1796223420000
     },
     {
       "direction": "buy",
@@ -55063,45 +55066,46 @@
       "trade_id": "buy-1796220060000-1796220480000-1796220600000",
       "entry_t": 1796220660000,
       "entry_price": 3655.60773,
-      "status": "open",
-      "max_favorable": 0.0,
-      "max_adverse": 5.192720000000008,
+      "status": "complete",
+      "max_favorable": 9.047019999999975,
+      "max_adverse": 11.758050000000367,
       "adverse_close_seen": true,
-      "adverse_before_return_running": 5.192720000000008,
-      "returned_after_adverse": null,
-      "minutes_to_return": null,
-      "adverse_before_return": null,
-      "adverse_on_return_candle": null,
-      "last_path_t": 1796220840000,
+      "adverse_before_return_running": 11.758050000000367,
+      "returned_after_adverse": true,
+      "minutes_to_return": 37,
+      "adverse_before_return": 11.7581,
+      "adverse_on_return_candle": 2.1521,
+      "last_path_t": 1796224200000,
       "horizons": {
         "5": {
           "max_favorable": 0.0,
-          "max_adverse": 5.192720000000008,
-          "close_pnl": -4.963360000000193
+          "max_adverse": 7.170759999999973,
+          "close_pnl": -6.536370000000261
         },
         "15": {
           "max_favorable": 0.0,
-          "max_adverse": 5.192720000000008,
-          "close_pnl": -4.963360000000193
+          "max_adverse": 10.495830000000296,
+          "close_pnl": -10.245040000000245
         },
         "30": {
           "max_favorable": 0.0,
-          "max_adverse": 5.192720000000008,
-          "close_pnl": -4.963360000000193
+          "max_adverse": 11.669670000000224,
+          "close_pnl": -10.328400000000329
         },
         "60": {
-          "max_favorable": 0.0,
-          "max_adverse": 5.192720000000008,
-          "close_pnl": -4.963360000000193
+          "max_favorable": 9.047019999999975,
+          "max_adverse": 11.758050000000367,
+          "close_pnl": -1.199210000000221
         }
       },
       "entry_notified": true,
-      "completion_notified": false,
+      "completion_notified": true,
       "opposite_signal_t": 1796220720000,
       "opposite_signal_price": 3653.68957,
       "opposite_signal_direction": "sell",
       "opposite_signal_trade_id": "sell-1796218980000-1796220060000-1796220660000",
-      "opposite_exit_notified": true
+      "opposite_exit_notified": true,
+      "completed_t": 1796224260000
     },
     {
       "direction": "sell",
@@ -55115,40 +55119,46 @@
       "trade_id": "sell-1796218980000-1796220060000-1796220660000",
       "entry_t": 1796220720000,
       "entry_price": 3653.68957,
-      "status": "open",
-      "max_favorable": 3.2745599999998376,
-      "max_adverse": 0.0,
-      "adverse_close_seen": false,
-      "adverse_before_return_running": 0.0,
-      "returned_after_adverse": null,
-      "minutes_to_return": null,
-      "adverse_before_return": null,
-      "adverse_on_return_candle": null,
-      "last_path_t": 1796220840000,
+      "status": "complete",
+      "max_favorable": 9.839890000000196,
+      "max_adverse": 10.965180000000146,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 10.965180000000146,
+      "returned_after_adverse": true,
+      "minutes_to_return": 50,
+      "adverse_before_return": 10.9652,
+      "adverse_on_return_candle": 7.0046,
+      "last_path_t": 1796224260000,
       "horizons": {
         "5": {
-          "max_favorable": 3.2745599999998376,
+          "max_favorable": 6.05141999999978,
           "max_adverse": 0.0,
-          "close_pnl": 3.0452000000000226
+          "close_pnl": 5.746639999999843
         },
         "15": {
-          "max_favorable": 3.2745599999998376,
+          "max_favorable": 8.577670000000126,
           "max_adverse": 0.0,
-          "close_pnl": 3.0452000000000226
+          "close_pnl": 6.227559999999812
         },
         "30": {
-          "max_favorable": 3.2745599999998376,
+          "max_favorable": 9.839890000000196,
           "max_adverse": 0.0,
-          "close_pnl": 3.0452000000000226
+          "close_pnl": 5.6527900000000955
         },
         "60": {
-          "max_favorable": 3.2745599999998376,
-          "max_adverse": 0.0,
-          "close_pnl": 3.0452000000000226
+          "max_favorable": 9.839890000000196,
+          "max_adverse": 10.965180000000146,
+          "close_pnl": -0.0895700000000943
         }
       },
       "entry_notified": true,
-      "completion_notified": false
+      "completion_notified": true,
+      "opposite_signal_t": 1796221200000,
+      "opposite_signal_price": 3649.1298,
+      "opposite_signal_direction": "buy",
+      "opposite_signal_trade_id": "buy-1796220480000-1796220600000-1796221140000",
+      "opposite_exit_notified": true,
+      "completed_t": 1796224320000
     },
     {
       "direction": "sell",
@@ -55162,36 +55172,596 @@
       "trade_id": "sell-1796218980000-1796219460000-1796220720000",
       "entry_t": 1796220780000,
       "entry_price": 3652.07128,
+      "status": "complete",
+      "max_favorable": 8.221600000000308,
+      "max_adverse": 12.583470000000034,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 12.583470000000034,
+      "returned_after_adverse": true,
+      "minutes_to_return": 50,
+      "adverse_before_return": 12.5835,
+      "adverse_on_return_candle": 3.4587,
+      "last_path_t": 1796224320000,
+      "horizons": {
+        "5": {
+          "max_favorable": 4.8938600000001315,
+          "max_adverse": 0.4672499999996944,
+          "close_pnl": 4.579040000000077
+        },
+        "15": {
+          "max_favorable": 6.9593800000002375,
+          "max_adverse": 0.4672499999996944,
+          "close_pnl": 2.9704999999999018
+        },
+        "30": {
+          "max_favorable": 8.221600000000308,
+          "max_adverse": 0.4672499999996944,
+          "close_pnl": 2.6941500000002634
+        },
+        "60": {
+          "max_favorable": 8.221600000000308,
+          "max_adverse": 12.583470000000034,
+          "close_pnl": -0.933809999999994
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "opposite_signal_t": 1796221200000,
+      "opposite_signal_price": 3649.1298,
+      "opposite_signal_direction": "buy",
+      "opposite_signal_trade_id": "buy-1796220480000-1796220600000-1796221140000",
+      "opposite_exit_notified": true,
+      "completed_t": 1796224380000
+    },
+    {
+      "direction": "buy",
+      "sweep_t": 1796220480000,
+      "sweep_level": 3655.10435,
+      "sweep_extreme": 3654.87099,
+      "ifvg_t": 1796220600000,
+      "ifvg_lower": 3656.94302,
+      "ifvg_upper": 3656.9436,
+      "cisd_t": 1796221140000,
+      "trade_id": "buy-1796220480000-1796220600000-1796221140000",
+      "entry_t": 1796221200000,
+      "entry_price": 3649.1298,
+      "status": "complete",
+      "max_favorable": 15.52494999999999,
+      "max_adverse": 5.280120000000352,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 5.191740000000209,
+      "returned_after_adverse": true,
+      "minutes_to_return": 16,
+      "adverse_before_return": 5.1917,
+      "adverse_on_return_candle": 1.6365,
+      "last_path_t": 1796224740000,
+      "horizons": {
+        "5": {
+          "max_favorable": 1.7044200000000274,
+          "max_adverse": 3.2470100000000457,
+          "close_pnl": -2.776049999999941
+        },
+        "15": {
+          "max_favorable": 1.7044200000000274,
+          "max_adverse": 5.191740000000209,
+          "close_pnl": -0.7065200000001823
+        },
+        "30": {
+          "max_favorable": 10.120789999999943,
+          "max_adverse": 5.280120000000352,
+          "close_pnl": 9.840059999999994
+        },
+        "60": {
+          "max_favorable": 15.52494999999999,
+          "max_adverse": 5.280120000000352,
+          "close_pnl": -2.055409999999938
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "opposite_signal_t": 1796223720000,
+      "opposite_signal_price": 3655.52995,
+      "opposite_signal_direction": "sell",
+      "opposite_signal_trade_id": "sell-1796222040000-1796223240000-1796223660000",
+      "opposite_exit_notified": true,
+      "completed_t": 1796224800000
+    },
+    {
+      "direction": "buy",
+      "sweep_t": 1796220600000,
+      "sweep_level": 3654.43649,
+      "sweep_extreme": 3653.19657,
+      "ifvg_t": 1796221200000,
+      "ifvg_lower": 3649.95392,
+      "ifvg_upper": 3650.41501,
+      "cisd_t": 1796221620000,
+      "trade_id": "buy-1796220600000-1796221200000-1796221620000",
+      "entry_t": 1796221680000,
+      "entry_price": 3648.33346,
+      "status": "complete",
+      "max_favorable": 16.321290000000317,
+      "max_adverse": 5.85846999999967,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 4.395399999999881,
+      "returned_after_adverse": true,
+      "minutes_to_return": 7,
+      "adverse_before_return": 4.3954,
+      "adverse_on_return_candle": 0.7267,
+      "last_path_t": 1796225220000,
+      "horizons": {
+        "5": {
+          "max_favorable": 0.0,
+          "max_adverse": 4.395399999999881,
+          "close_pnl": -3.721360000000004
+        },
+        "15": {
+          "max_favorable": 2.500760000000355,
+          "max_adverse": 4.483780000000024,
+          "close_pnl": 1.04367000000002
+        },
+        "30": {
+          "max_favorable": 16.321290000000317,
+          "max_adverse": 4.483780000000024,
+          "close_pnl": 10.865279999999984
+        },
+        "60": {
+          "max_favorable": 16.321290000000317,
+          "max_adverse": 5.85846999999967,
+          "close_pnl": -5.281129999999848
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "opposite_signal_t": 1796223720000,
+      "opposite_signal_price": 3655.52995,
+      "opposite_signal_direction": "sell",
+      "opposite_signal_trade_id": "sell-1796222040000-1796223240000-1796223660000",
+      "opposite_exit_notified": true,
+      "completed_t": 1796225280000
+    },
+    {
+      "direction": "buy",
+      "sweep_t": 1796220600000,
+      "sweep_level": 3654.43649,
+      "sweep_extreme": 3653.19657,
+      "ifvg_t": 1796221620000,
+      "ifvg_lower": 3648.62094,
+      "ifvg_upper": 3648.73244,
+      "cisd_t": 1796221980000,
+      "trade_id": "buy-1796220600000-1796221620000-1796221980000",
+      "entry_t": 1796222040000,
+      "entry_price": 3647.60675,
+      "status": "complete",
+      "max_favorable": 17.04800000000023,
+      "max_adverse": 10.449549999999817,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 2.6277099999997517,
+      "returned_after_adverse": true,
+      "minutes_to_return": 8,
+      "adverse_before_return": 2.6277,
+      "adverse_on_return_candle": 3.7571,
+      "last_path_t": 1796225580000,
+      "horizons": {
+        "5": {
+          "max_favorable": 3.2274700000002667,
+          "max_adverse": 0.11340999999993073,
+          "close_pnl": 0.5384100000001126
+        },
+        "15": {
+          "max_favorable": 10.71212000000014,
+          "max_adverse": 3.7570700000001125,
+          "close_pnl": 10.141979999999876
+        },
+        "30": {
+          "max_favorable": 17.04800000000023,
+          "max_adverse": 3.7570700000001125,
+          "close_pnl": 1.8344200000001365
+        },
+        "60": {
+          "max_favorable": 17.04800000000023,
+          "max_adverse": 10.449549999999817,
+          "close_pnl": -6.392170000000078
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "opposite_signal_t": 1796223720000,
+      "opposite_signal_price": 3655.52995,
+      "opposite_signal_direction": "sell",
+      "opposite_signal_trade_id": "sell-1796222040000-1796223240000-1796223660000",
+      "opposite_exit_notified": true,
+      "completed_t": 1796225640000
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796222040000,
+      "sweep_level": 3648.43664,
+      "sweep_extreme": 3648.77889,
+      "ifvg_t": 1796223240000,
+      "ifvg_lower": 3660.77588,
+      "ifvg_upper": 3660.93156,
+      "cisd_t": 1796223660000,
+      "trade_id": "sell-1796222040000-1796223240000-1796223660000",
+      "entry_t": 1796223720000,
+      "entry_price": 3655.52995,
+      "status": "complete",
+      "max_favorable": 18.372749999999996,
+      "max_adverse": 2.7835700000000543,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 2.7835700000000543,
+      "returned_after_adverse": true,
+      "minutes_to_return": 9,
+      "adverse_before_return": 2.7836,
+      "adverse_on_return_candle": 1.7452,
+      "last_path_t": 1796227260000,
+      "horizons": {
+        "5": {
+          "max_favorable": 6.427630000000136,
+          "max_adverse": 0.0,
+          "close_pnl": 2.608510000000024
+        },
+        "15": {
+          "max_favorable": 6.427630000000136,
+          "max_adverse": 2.7835700000000543,
+          "close_pnl": 2.1647000000002663
+        },
+        "30": {
+          "max_favorable": 18.372749999999996,
+          "max_adverse": 2.7835700000000543,
+          "close_pnl": 14.72898000000032
+        },
+        "60": {
+          "max_favorable": 18.372749999999996,
+          "max_adverse": 2.7835700000000543,
+          "close_pnl": 5.487750000000233
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "completed_t": 1796227320000
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796222040000,
+      "sweep_level": 3648.43664,
+      "sweep_extreme": 3648.77889,
+      "ifvg_t": 1796223660000,
+      "ifvg_lower": 3655.57699,
+      "ifvg_upper": 3655.69603,
+      "cisd_t": 1796223720000,
+      "trade_id": "sell-1796222040000-1796223660000-1796223720000",
+      "entry_t": 1796223780000,
+      "entry_price": 3651.84777,
+      "status": "complete",
+      "max_favorable": 14.690569999999752,
+      "max_adverse": 6.465750000000298,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 6.465750000000298,
+      "returned_after_adverse": true,
+      "minutes_to_return": 16,
+      "adverse_before_return": 6.4658,
+      "adverse_on_return_candle": 1.606,
+      "last_path_t": 1796227320000,
+      "horizons": {
+        "5": {
+          "max_favorable": 2.7454499999998916,
+          "max_adverse": 5.220680000000357,
+          "close_pnl": -4.270170000000235
+        },
+        "15": {
+          "max_favorable": 2.7454499999998916,
+          "max_adverse": 6.465750000000298,
+          "close_pnl": -0.3352700000000368
+        },
+        "30": {
+          "max_favorable": 14.690569999999752,
+          "max_adverse": 6.465750000000298,
+          "close_pnl": 13.810449999999946
+        },
+        "60": {
+          "max_favorable": 14.690569999999752,
+          "max_adverse": 6.465750000000298,
+          "close_pnl": 2.8343799999997827
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "completed_t": 1796227380000
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796223660000,
+      "sweep_level": 3659.80866,
+      "sweep_extreme": 3660.6942,
+      "ifvg_t": 1796224200000,
+      "ifvg_lower": 3654.4803,
+      "ifvg_upper": 3654.91649,
+      "cisd_t": 1796224680000,
+      "trade_id": "sell-1796223660000-1796224200000-1796224680000",
+      "entry_t": 1796224740000,
+      "entry_price": 3651.34658,
+      "status": "complete",
+      "max_favorable": 14.189379999999801,
+      "max_adverse": 0.4208800000001247,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 0.4208800000001247,
+      "returned_after_adverse": true,
+      "minutes_to_return": 52,
+      "adverse_before_return": 0.4209,
+      "adverse_on_return_candle": 0.0,
+      "last_path_t": 1796228280000,
+      "horizons": {
+        "5": {
+          "max_favorable": 6.898899999999685,
+          "max_adverse": 0.0,
+          "close_pnl": 4.743649999999889
+        },
+        "15": {
+          "max_favorable": 14.189379999999801,
+          "max_adverse": 0.0,
+          "close_pnl": 10.132000000000062
+        },
+        "30": {
+          "max_favorable": 14.189379999999801,
+          "max_adverse": 0.0,
+          "close_pnl": 4.471950000000106
+        },
+        "60": {
+          "max_favorable": 14.189379999999801,
+          "max_adverse": 0.4208800000001247,
+          "close_pnl": 4.3360899999997855
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "completed_t": 1796228340000
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796223660000,
+      "sweep_level": 3659.80866,
+      "sweep_extreme": 3660.6942,
+      "ifvg_t": 1796223720000,
+      "ifvg_lower": 3653.41927,
+      "ifvg_upper": 3653.45562,
+      "cisd_t": 1796224740000,
+      "trade_id": "sell-1796223660000-1796223720000-1796224740000",
+      "entry_t": 1796224800000,
+      "entry_price": 3648.7099,
+      "status": "complete",
+      "max_favorable": 11.552699999999732,
+      "max_adverse": 3.057560000000194,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 0.34958000000005995,
+      "returned_after_adverse": true,
+      "minutes_to_return": 27,
+      "adverse_before_return": 0.3496,
+      "adverse_on_return_candle": 0.0,
+      "last_path_t": 1796228340000,
+      "horizons": {
+        "5": {
+          "max_favorable": 4.2622199999996155,
+          "max_adverse": 0.0,
+          "close_pnl": 2.951999999999771
+        },
+        "15": {
+          "max_favorable": 11.552699999999732,
+          "max_adverse": 0.0,
+          "close_pnl": 6.153879999999845
+        },
+        "30": {
+          "max_favorable": 11.552699999999732,
+          "max_adverse": 0.34958000000005995,
+          "close_pnl": 2.3146600000000035
+        },
+        "60": {
+          "max_favorable": 11.552699999999732,
+          "max_adverse": 3.057560000000194,
+          "close_pnl": 2.5354999999999563
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": true,
+      "completed_t": 1796228400000
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796227380000,
+      "sweep_level": 3650.30115,
+      "sweep_extreme": 3650.642,
+      "ifvg_t": 1796227620000,
+      "ifvg_lower": 3647.78377,
+      "ifvg_upper": 3647.96511,
+      "cisd_t": 1796228100000,
+      "trade_id": "sell-1796227380000-1796227620000-1796228100000",
+      "entry_t": 1796228160000,
+      "entry_price": 3648.2,
       "status": "open",
-      "max_favorable": 1.6562699999999495,
-      "max_adverse": 0.4672499999996944,
+      "max_favorable": 5.345460000000003,
+      "max_adverse": 0.23664000000007945,
       "adverse_close_seen": false,
       "adverse_before_return_running": 0.0,
       "returned_after_adverse": null,
       "minutes_to_return": null,
       "adverse_before_return": null,
       "adverse_on_return_candle": null,
-      "last_path_t": 1796220840000,
+      "last_path_t": 1796229060000,
       "horizons": {
         "5": {
-          "max_favorable": 1.6562699999999495,
-          "max_adverse": 0.4672499999996944,
-          "close_pnl": 1.4269100000001345
+          "max_favorable": 2.556540000000041,
+          "max_adverse": 0.0,
+          "close_pnl": 2.4384000000000015
         },
         "15": {
-          "max_favorable": 1.6562699999999495,
-          "max_adverse": 0.4672499999996944,
-          "close_pnl": 1.4269100000001345
+          "max_favorable": 5.345460000000003,
+          "max_adverse": 0.23664000000007945,
+          "close_pnl": 3.126879999999801
         },
         "30": {
-          "max_favorable": 1.6562699999999495,
-          "max_adverse": 0.4672499999996944,
-          "close_pnl": 1.4269100000001345
+          "max_favorable": 5.345460000000003,
+          "max_adverse": 0.23664000000007945,
+          "close_pnl": 2.0202399999998306
         },
         "60": {
-          "max_favorable": 1.6562699999999495,
-          "max_adverse": 0.4672499999996944,
-          "close_pnl": 1.4269100000001345
+          "max_favorable": 5.345460000000003,
+          "max_adverse": 0.23664000000007945,
+          "close_pnl": 2.0202399999998306
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": false,
+      "opposite_signal_t": 1796228580000,
+      "opposite_signal_price": 3645.90661,
+      "opposite_signal_direction": "buy",
+      "opposite_signal_trade_id": "buy-1796227680000-1796228040000-1796228520000",
+      "opposite_exit_notified": true
+    },
+    {
+      "direction": "buy",
+      "sweep_t": 1796227680000,
+      "sweep_level": 3647.63815,
+      "sweep_extreme": 3647.05466,
+      "ifvg_t": 1796228040000,
+      "ifvg_lower": 3649.61633,
+      "ifvg_upper": 3649.66815,
+      "cisd_t": 1796228520000,
+      "trade_id": "buy-1796227680000-1796228040000-1796228520000",
+      "entry_t": 1796228580000,
+      "entry_price": 3645.90661,
+      "status": "open",
+      "max_favorable": 2.530029999999897,
+      "max_adverse": 3.0520700000001852,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 3.0520700000001852,
+      "returned_after_adverse": true,
+      "minutes_to_return": 9,
+      "adverse_before_return": 3.0521,
+      "adverse_on_return_candle": 1.5727,
+      "last_path_t": 1796229060000,
+      "horizons": {
+        "5": {
+          "max_favorable": 2.530029999999897,
+          "max_adverse": 3.0520700000001852,
+          "close_pnl": -1.8710799999998926
+        },
+        "15": {
+          "max_favorable": 2.530029999999897,
+          "max_adverse": 3.0520700000001852,
+          "close_pnl": 0.2731499999999869
+        },
+        "30": {
+          "max_favorable": 2.530029999999897,
+          "max_adverse": 3.0520700000001852,
+          "close_pnl": 0.2731499999999869
+        },
+        "60": {
+          "max_favorable": 2.530029999999897,
+          "max_adverse": 3.0520700000001852,
+          "close_pnl": 0.2731499999999869
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": false,
+      "opposite_signal_t": 1796228700000,
+      "opposite_signal_price": 3646.53344,
+      "opposite_signal_direction": "sell",
+      "opposite_signal_trade_id": "sell-1796227740000-1796228160000-1796228640000",
+      "opposite_exit_notified": true
+    },
+    {
+      "direction": "buy",
+      "sweep_t": 1796228460000,
+      "sweep_level": 3645.64346,
+      "sweep_extreme": 3645.6182,
+      "ifvg_t": 1796228520000,
+      "ifvg_lower": 3646.38708,
+      "ifvg_upper": 3646.41083,
+      "cisd_t": 1796228580000,
+      "trade_id": "buy-1796228460000-1796228520000-1796228580000",
+      "entry_t": 1796228640000,
+      "entry_price": 3647.4802,
+      "status": "open",
+      "max_favorable": 0.6613400000001093,
+      "max_adverse": 4.625660000000153,
+      "adverse_close_seen": true,
+      "adverse_before_return_running": 4.625660000000153,
+      "returned_after_adverse": null,
+      "minutes_to_return": null,
+      "adverse_before_return": null,
+      "adverse_on_return_candle": null,
+      "last_path_t": 1796229060000,
+      "horizons": {
+        "5": {
+          "max_favorable": 0.6613400000001093,
+          "max_adverse": 4.625660000000153,
+          "close_pnl": -3.3020700000001852
+        },
+        "15": {
+          "max_favorable": 0.6613400000001093,
+          "max_adverse": 4.625660000000153,
+          "close_pnl": -1.3004399999999805
+        },
+        "30": {
+          "max_favorable": 0.6613400000001093,
+          "max_adverse": 4.625660000000153,
+          "close_pnl": -1.3004399999999805
+        },
+        "60": {
+          "max_favorable": 0.6613400000001093,
+          "max_adverse": 4.625660000000153,
+          "close_pnl": -1.3004399999999805
+        }
+      },
+      "entry_notified": true,
+      "completion_notified": false,
+      "opposite_signal_t": 1796228700000,
+      "opposite_signal_price": 3646.53344,
+      "opposite_signal_direction": "sell",
+      "opposite_signal_trade_id": "sell-1796227740000-1796228160000-1796228640000",
+      "opposite_exit_notified": true
+    },
+    {
+      "direction": "sell",
+      "sweep_t": 1796227740000,
+      "sweep_level": 3651.50077,
+      "sweep_extreme": 3651.76746,
+      "ifvg_t": 1796228160000,
+      "ifvg_lower": 3646.98176,
+      "ifvg_upper": 3647.08085,
+      "cisd_t": 1796228640000,
+      "trade_id": "sell-1796227740000-1796228160000-1796228640000",
+      "entry_t": 1796228700000,
+      "entry_price": 3646.53344,
+      "status": "open",
+      "max_favorable": 3.67890000000034,
+      "max_adverse": 0.0,
+      "adverse_close_seen": false,
+      "adverse_before_return_running": 0.0,
+      "returned_after_adverse": null,
+      "minutes_to_return": null,
+      "adverse_before_return": null,
+      "adverse_on_return_candle": null,
+      "last_path_t": 1796229060000,
+      "horizons": {
+        "5": {
+          "max_favorable": 3.67890000000034,
+          "max_adverse": 0.0,
+          "close_pnl": 2.1667099999999664
+        },
+        "15": {
+          "max_favorable": 3.67890000000034,
+          "max_adverse": 0.0,
+          "close_pnl": 0.35368000000016764
+        },
+        "30": {
+          "max_favorable": 3.67890000000034,
+          "max_adverse": 0.0,
+          "close_pnl": 0.35368000000016764
+        },
+        "60": {
+          "max_favorable": 3.67890000000034,
+          "max_adverse": 0.0,
+          "close_pnl": 0.35368000000016764
         }
       },
       "entry_notified": true,
