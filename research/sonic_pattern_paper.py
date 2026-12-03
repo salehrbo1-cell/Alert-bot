@@ -439,8 +439,34 @@ def excursion(bar, entry, direction):
     return favorable, adverse, close_pnl
 
 
+def archive_telegram(message, status, message_id=None):
+    """Append private delivery records to the mounted Railway volume."""
+    try:
+        import hashlib
+        path = Path("/data/telegram_archive.jsonl")
+        if not path.parent.is_dir():
+            return
+        record = {
+            "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+            "strategy": "gold_momentum" if "زخم الذهب" in message else "sumo",
+            "event_id": hashlib.sha256(message.encode("utf-8")).hexdigest(),
+            "delivery_status": status,
+            "telegram_message_id": message_id,
+            "message": message,
+        }
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        print("Telegram archive:", record["strategy"], status, record["event_id"][:12])
+    except Exception as exc:
+        print("Telegram archive failed:", type(exc).__name__)
+
+
 def send_telegram(message):
+    archive_telegram(message, "attempted")
     if not BOT_TOKEN or not CHAT_ID:
+        archive_telegram(message, "skipped")
         print("Telegram notification skipped: BOT_TOKEN/CHAT_ID unavailable")
         return False
     try:
@@ -450,8 +476,10 @@ def send_telegram(message):
             timeout=20,
         )
         response.raise_for_status()
-        if not response.json().get("ok"):
+        result = response.json()
+        if not result.get("ok"):
             raise RuntimeError("Telegram did not confirm delivery")
+        archive_telegram(message, "delivered", result.get("result", {}).get("message_id"))
         return True
     except Exception as exc:
         status = getattr(getattr(exc, "response", None), "status_code", None)
@@ -462,6 +490,7 @@ def send_telegram(message):
                 description = str(response.json().get("description", description))
             except Exception:
                 pass
+        archive_telegram(message, "unconfirmed")
         print("Telegram paper-monitor notification error:", status or type(exc).__name__, description[:180])
         return False
 
