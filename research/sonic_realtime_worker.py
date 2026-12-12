@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 import websocket
 
 import sonic_pattern_paper as monitor
+import sonic_khatib_recommendation as khatib
 
 API_KEY = os.environ["TWELVE_DATA_API_KEY"].strip()
 SYMBOL = monitor.SYMBOL
@@ -289,6 +290,10 @@ def on_message(ws, message):
         bars.append(completed_bar)
         bars = bars[-MAX_BARS:]
         check_momentum_signal(completed_bar)
+        try:
+            khatib.process_bar(completed_bar, bars, monitor.send_telegram)
+        except Exception as exc:
+            print("Khatib observer error:", type(exc).__name__, safe_error_text(exc))
         if tick_minute - previous_minute > 60_000:
             live_signal_since = tick_minute
             print("Market-data gap detected; resetting live setup warmup")
@@ -322,6 +327,7 @@ def main():
     bars = bars[-MAX_BARS:]
     if len(bars) < 50:
         raise RuntimeError("Not enough historical M1 candles to seed Sumo")
+    khatib.initialize(bars[-1])
     print("Loaded", len(bars), "historical M1 candles; live analysis starts on the next price ticks")
     if monitor.STATE_PATH.exists():
         state = json.loads(monitor.STATE_PATH.read_text(encoding="utf-8"))
