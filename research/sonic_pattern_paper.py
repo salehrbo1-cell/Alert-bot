@@ -448,7 +448,7 @@ def archive_telegram(message, status, message_id=None):
             return
         record = {
             "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
-            "strategy": "gold_momentum" if "زخم الذهب" in message else "sumo",
+            "strategy": "gold_momentum" if "زخم الذهب" in message else "khatib_recommendation" if "توصية الخطيب" in message else "sumo",
             "event_id": hashlib.sha256(message.encode("utf-8")).hexdigest(),
             "delivery_status": status,
             "telegram_message_id": message_id,
