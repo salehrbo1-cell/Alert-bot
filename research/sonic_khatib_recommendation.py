@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Paper-only observer for توصية الخطيب on completed XAUUSD M1 candles.
 
-Tracks two independent variants:
-- counter-wick filter: opposing trend wick <= 25% of candle range (research proxy)
-- no trend-wick filter
-
+Heikin Ashi candles define trend, stop candle, doji, and wick weakening.
+Real market OHLC prices define breakout execution, stops, and R targets.
+Tracks two independent variants: a 25% opposing-wick research filter and no filter.
 No broker orders are ever placed.
 """
 import json
@@ -25,6 +24,7 @@ def _new_variant():
 def _fresh_state():
     return {
         "schema_version": 1,
+        "candle_basis": "heikin_ashi",
         "initialized": False,
         "last_processed_t": 0,
         "variants": {
@@ -47,6 +47,13 @@ def _load_state():
 
 
 _STATE = _load_state()
+if _STATE.get("candle_basis") != "heikin_ashi":
+    # Expire boxes created with the old raw-candle rules, while preserving trade history.
+    for _variant_state in _STATE.get("variants", {}).values():
+        _variant_state["pending_box"] = None
+    _STATE["candle_basis"] = "heikin_ashi"
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(_STATE, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _save():
@@ -109,6 +116,24 @@ def _wicks(bar):
     upper = max(0.0, bar["h"] - max(bar["o"], bar["c"]))
     lower = max(0.0, min(bar["o"], bar["c"]) - bar["l"])
     return upper, lower
+
+
+def _to_heikin_ashi(candles):
+    """Convert market candles to Heikin Ashi while preserving each timestamp."""
+    converted = []
+    for bar in candles:
+        ha_close = (bar["o"] + bar["h"] + bar["l"] + bar["c"]) / 4
+        ha_open = (bar["o"] + bar["c"]) / 2 if not converted else (
+            converted[-1]["o"] + converted[-1]["c"]
+        ) / 2
+        converted.append({
+            **bar,
+            "o": float(ha_open),
+            "h": float(max(bar["h"], ha_open, ha_close)),
+            "l": float(min(bar["l"], ha_open, ha_close)),
+            "c": float(ha_close),
+        })
+    return converted
 
 
 def _valid_doji(bar):
@@ -226,7 +251,7 @@ def _close_trade(vstate, variant_key, bar, exit_price, reason):
     vstate["trade"] = None
 
 
-def _manage_trade(vstate, variant_key, bar):
+def _manage_trade(vstate, variant_key, bar, ha_bar):
     trade = vstate["trade"]
     if not trade or int(bar["t"]) <= int(trade["entry_t"]):
         return
@@ -243,8 +268,8 @@ def _manage_trade(vstate, variant_key, bar):
         if high_low_reached_1r:
             trade["r1_reached"] = True
             trade["r1_t"] = int(bar["t"])
-            upper, lower = _wicks(bar)
-            same_color = _direction(bar) == side
+            upper, lower = _wicks(ha_bar)
+            same_color = _direction(ha_bar) == side
             favorable_wick = upper if side == 1 else lower
             prior_wick = trade.get("last_same_color_wick")
             be_touched_same_bar = bar["l"] <= trade["entry"] if side == 1 else bar["h"] >= trade["entry"]
@@ -259,8 +284,8 @@ def _manage_trade(vstate, variant_key, bar):
             if same_color and prior_wick is not None and favorable_wick < prior_wick:
                 _close_trade(vstate, variant_key, bar, float(bar["c"]), "ذيل اتجاهي أقصر من ذيل الشمعة السابقة من اللون نفسه")
                 return
-        if _direction(bar) == side:
-            upper, lower = _wicks(bar)
+        if _direction(ha_bar) == side:
+            upper, lower = _wicks(ha_bar)
             trade["last_same_color_wick"] = upper if side == 1 else lower
         return
 
@@ -270,8 +295,8 @@ def _manage_trade(vstate, variant_key, bar):
         _close_trade(vstate, variant_key, bar, trade["entry"], "ضُرب ستوب تأمين الدخول")
         return
 
-    if _direction(bar) == side:
-        upper, lower = _wicks(bar)
+    if _direction(ha_bar) == side:
+        upper, lower = _wicks(ha_bar)
         favorable_wick = upper if side == 1 else lower
         prior_wick = trade.get("last_same_color_wick")
         if prior_wick is not None and favorable_wick < prior_wick:
@@ -333,13 +358,15 @@ def process_bar(completed_bar, candles, send_telegram):
         _flush(send_telegram)
         return
 
+    ha_candles = _to_heikin_ashi(candles)
+    ha_bar = ha_candles[-1]
     for variant_key, vstate in _STATE["variants"].items():
-        _manage_trade(vstate, variant_key, completed_bar)
+        _manage_trade(vstate, variant_key, completed_bar, ha_bar)
         if vstate["trade"] is None:
             _check_box_breakout(vstate, variant_key, completed_bar)
         if vstate["trade"] is None and vstate["pending_box"] is None:
             _activate_box(
-                vstate, variant_key, completed_bar, candles,
+                vstate, variant_key, completed_bar, ha_candles,
                 wick_filter=(variant_key == "with_wick_filter_25pct"),
             )
 
