@@ -321,17 +321,18 @@ def _activate_box(vstate, variant_key, bar, candles, wick_filter):
             )
 
 
-def _check_box_breakout(vstate, variant_key, bar):
+def _check_box_breakout(vstate, variant_key, bar, signal_bar):
     box = vstate["pending_box"]
     if not box or int(bar["t"]) <= int(box["doji_t"]):
         return
-    if bar["c"] > box["box_high"]:
+    if signal_bar["c"] > box["box_high"]:
         side = 1
-    elif bar["c"] < box["box_low"]:
+    elif signal_bar["c"] < box["box_low"]:
         side = -1
     else:
         return
 
+    # Signal confirmation uses Heikin Ashi. Entry logging uses the real market close.
     entry = float(bar["c"])
     initial_stop = box["box_low"] if side == 1 else box["box_high"]
     risk = entry - initial_stop if side == 1 else initial_stop - entry
@@ -371,7 +372,7 @@ def process_bar(completed_bar, candles, send_telegram):
     for variant_key, vstate in _STATE["variants"].items():
         _manage_trade(vstate, variant_key, completed_bar, ha_bar)
         if vstate["trade"] is None:
-            _check_box_breakout(vstate, variant_key, completed_bar)
+            _check_box_breakout(vstate, variant_key, completed_bar, ha_bar)
         if vstate["trade"] is None:
             _activate_box(
                 vstate, variant_key, completed_bar, ha_candles,
