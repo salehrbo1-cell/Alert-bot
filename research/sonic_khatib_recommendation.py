@@ -306,11 +306,19 @@ def _manage_trade(vstate, variant_key, bar, ha_bar):
 
 
 def _activate_box(vstate, variant_key, bar, candles, wick_filter):
-    if vstate["trade"] is not None or vstate["pending_box"] is not None:
+    if vstate["trade"] is not None:
         return
     setup = _find_doji_setup(candles, wick_filter)
     if setup:
+        previous_box = vstate.get("pending_box")
         vstate["pending_box"] = setup
+        if previous_box is not None:
+            print(
+                "Khatib pending box replaced:",
+                variant_key,
+                previous_box.get("doji_t"),
+                setup.get("doji_t"),
+            )
 
 
 def _check_box_breakout(vstate, variant_key, bar):
@@ -364,7 +372,7 @@ def process_bar(completed_bar, candles, send_telegram):
         _manage_trade(vstate, variant_key, completed_bar, ha_bar)
         if vstate["trade"] is None:
             _check_box_breakout(vstate, variant_key, completed_bar)
-        if vstate["trade"] is None and vstate["pending_box"] is None:
+        if vstate["trade"] is None:
             _activate_box(
                 vstate, variant_key, completed_bar, ha_candles,
                 wick_filter=(variant_key == "with_wick_filter_25pct"),
